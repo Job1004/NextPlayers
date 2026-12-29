@@ -194,6 +194,20 @@ footer{background:#0a1e30;color:rgba(255,255,255,.65);padding:56px 5% 30px}
 .reveal.visible{opacity:1;transform:none}
 #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#1F4E79;color:#fff;padding:13px 26px;border-radius:8px;font-size:.875rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,.25);transition:transform .35s ease;z-index:999;white-space:nowrap}
 #toast.show{transform:translateX(-50%) translateY(0)}
+/* 기부금 모금액 및 활용실적 */
+#donation{background:#fff}
+.don-wrap{margin-top:36px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid #E8EDF3}
+.don-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.don-table th{background:var(--blue-dark);color:#fff;font-weight:700;padding:14px 16px;text-align:left;white-space:nowrap}
+.don-table td{padding:14px 16px;border-top:1px solid #E8EDF3;color:var(--gray-dark)}
+.don-table td.don-empty{text-align:center;color:var(--gray);padding:34px 16px}
+.don-note{margin-top:14px;font-size:.84rem;color:var(--gray)}
+.don-report{margin-top:22px;padding:18px 22px;border-radius:var(--radius);background:var(--gray-light);font-size:.9rem;color:var(--gray-dark)}
+.don-report strong{display:block;color:var(--blue-dark);margin-bottom:4px}
+.don-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.don-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #C9D3E0;border-radius:8px;background:#fff;color:var(--blue-dark);text-decoration:none;font-weight:700;font-size:.85rem}
+.don-links a:hover{border-color:var(--blue-mid)}
+@media(max-width:600px){.don-table thead{display:none}.don-table tr{display:block;padding:10px 0;border-top:1px solid #E8EDF3}.don-table tr:first-child{border-top:none}.don-table td{display:block;border-top:none;padding:5px 18px}.don-table td[data-label]::before{content:attr(data-label) " · ";color:var(--gray);font-size:.8rem}.don-table td.don-empty{padding:16px 18px}}
 </style>
 </head>
 <body>
@@ -203,7 +217,7 @@ footer{background:#0a1e30;color:rgba(255,255,255,.65);padding:56px 5% 30px}
   <div class="nav-links">
     <a href="#about">법인 소개</a><a href="#sports">대상</a><a href="#journey">여정</a>
     <a href="#video-section">영상</a><a href="#program">프로그램</a>
-    <a href="#join">참여</a><a href="#notice">알림마당</a><a href="#faq">FAQ</a>
+    <a href="#join">참여</a><a href="#notice">알림마당</a><a href="#donation">기부금 공개</a><a href="#faq">FAQ</a>
   </div>
   <a href="#join" class="nav-cta">참여하기 →</a>
 </nav>
@@ -213,7 +227,7 @@ footer{background:#0a1e30;color:rgba(255,255,255,.65);padding:56px 5% 30px}
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div>
-      <div class="hero-badge">⚡ 사단법인 설립 추진 중 · 2026</div>
+      <div class="hero-badge">⚡ 2026. 12. 24. 대전광역시 설립허가</div>
       <h1 class="hero-title">선수의 도전은<br><em>은퇴 후에도</em><br>계속됩니다</h1>
       <p class="hero-sub">연간 3,000명 이상의 엘리트 선수가 은퇴합니다.<br>그러나 이들을 위한 체계적 지원은 없습니다.<br><strong>넥스트플레이어스</strong>가 함께합니다.</p>
       <div class="hero-btns">
@@ -268,6 +282,7 @@ footer{background:#0a1e30;color:rgba(255,255,255,.65);padding:56px 5% 30px}
         <dt>부이사장 겸 상임이사</dt><dd>김병태</dd>
         <dt>사무국장</dt><dd>최미영</dd>
         <dt>주무관청</dt><dd>대전광역시</dd>
+        <dt>설립허가</dt><dd>2026. 12. 24. (대전광역시)</dd>
         <dt>소재지</dt><dd>대전광역시 유성구 대학로 28,<br>홍인오피스텔 1517호</dd>
         <dt>이메일</dt><dd>next0345@naver.com</dd>
       </dl>
@@ -362,10 +377,11 @@ footer{background:#0a1e30;color:rgba(255,255,255,.65);padding:56px 5% 30px}
   <div class="timeline">
     <div class="tl-item reveal"><div class="tl-dot">07</div><div class="tl-content"><div class="tl-date">2026년 7월 ~ 9월</div><h3>법인명 확정 &amp; 발기인 모집</h3></div></div>
     <div class="tl-item reveal"><div class="tl-dot">10</div><div class="tl-content"><div class="tl-date">2026년 10월</div><h3>발기인총회 &amp; 설립인가 준비</h3></div></div>
-    <div class="tl-item reveal"><div class="tl-dot">11</div><div class="tl-content"><div class="tl-date">2026년 11월</div><h3>법인설립 허가신청</h3></div></div>
+    <div class="tl-item reveal"><div class="tl-dot">11</div><div class="tl-content"><div class="tl-date">2026년 11월 27일</div><h3>법인설립 허가신청 접수</h3></div></div>
+    <div class="tl-item reveal"><div class="tl-dot">12</div><div class="tl-content"><div class="tl-date">2026년 12월 24일</div><h3>대전광역시 설립허가</h3></div></div>
     <div class="tl-item reveal"><div class="tl-dot">12</div><div class="tl-content"><div class="tl-date">2026년 12월 ~ 2027년 1월</div><h3>파일럿 프로그램 운영</h3></div></div>
-    <div class="tl-item reveal"><div class="tl-dot">01</div><div class="tl-content"><div class="tl-date">2027년 1월</div><h3>사단법인 설립인가 &amp; 법인등록 완료</h3></div></div>
-    <div class="tl-item reveal"><div class="tl-dot">01</div><div class="tl-content"><div class="tl-date">2027년 1월</div><h3>공익법인 신청</h3></div></div>
+    <div class="tl-item reveal"><div class="tl-dot">01</div><div class="tl-content"><div class="tl-date">2027년 1월</div><h3>법원 설립등기 (예정)</h3></div></div>
+    <div class="tl-item reveal"><div class="tl-dot">01</div><div class="tl-content"><div class="tl-date">2027년 1월</div><h3>공익법인 지정 신청 (예정)</h3></div></div>
   </div>
 </div></section>
 
@@ -428,10 +444,26 @@ footer{background:#0a1e30;color:rgba(255,255,255,.65);padding:56px 5% 30px}
 <section id="notice"><div class="sec-inner">
   <div class="reveal"><div class="sec-tag">알림마당</div><h2 class="sec-title">넥스트플레이어스 소식</h2></div>
   <div class="notice-list reveal">
+    <div class="notice-item"><span class="notice-date">2026. 12. 29.</span><span class="notice-cat c-news">소식</span><div class="notice-title">충남대 인재개발원·대전체육중고와 업무협약 체결<small>충남대학교 인재개발원(대학일자리본부), 대전체육중·고등학교와 엘리트 학생선수의 진로설계를 함께 지원합니다.</small></div></div>
+    <div class="notice-item"><span class="notice-date">2026. 12. 24.</span><span class="notice-cat">공지</span><div class="notice-title">대전광역시 설립허가<small>2026년 12월 24일 대전광역시로부터 비영리법인 설립허가를 받았습니다.</small></div></div>
+    <div class="notice-item"><span class="notice-date">2026. 11. 27.</span><span class="notice-cat c-news">소식</span><div class="notice-title">법인설립 허가신청<small>주무관청 대전광역시에 설립허가를 신청했습니다.</small></div></div>
     <div class="notice-item"><span class="notice-date">2026. 11. 26.</span><span class="notice-cat">공지</span><div class="notice-title">홈페이지 새 주소 오픈<small>www.넥스트플레이어스.com 으로 접속하실 수 있습니다.</small></div></div>
-    <div class="notice-item"><span class="notice-date">2026. 11.</span><span class="notice-cat c-news">소식</span><div class="notice-title">법인설립 허가신청<small>주무관청 대전광역시에 사단법인 설립허가를 신청합니다.</small></div></div>
     <div class="notice-item"><span class="notice-date">2026. 11. 7.</span><span class="notice-cat c-news">소식</span><div class="notice-title">발기인총회 개최<small>정관을 확정하고 임원을 선출했습니다.</small></div></div>
   </div>
+</div></section>
+
+<section id="donation"><div class="sec-inner">
+  <div class="reveal"><div class="sec-tag">정보 공개</div><h2 class="sec-title">기부금 모금액 및 활용실적</h2>
+    <p class="sec-desc">넥스트플레이어스는 연간 기부금 모금액과 활용실적을 홈페이지에 투명하게 공개합니다. 전년도 내역은 매년 3월 말까지 이곳에 게시합니다.</p></div>
+  <!-- 내역이 생기면 아래 tbody 의 안내 줄을 지우고 한 해에 한 줄씩 추가합니다.
+       예: <tr><td data-label="사업연도">2027년</td><td data-label="기부금 모금액">12,000,000원</td><td data-label="활용실적(지출액)">9,500,000원</td><td data-label="주요 활용 내용">진로교육 운영비, 현장실습 지원비</td><td data-label="공개 자료"><a href="donations-2027.pdf" target="_blank" rel="noopener">명세서 보기</a></td></tr> -->
+  <div class="don-wrap reveal"><table class="don-table">
+    <thead><tr><th>사업연도</th><th>기부금 모금액</th><th>활용실적(지출액)</th><th>주요 활용 내용</th><th>공개 자료</th></tr></thead>
+    <tbody><tr><td colspan="5" class="don-empty">현재 공개할 기부금 모금액 및 활용실적이 없습니다.</td></tr></tbody>
+  </table></div>
+  <p class="don-note">※ 기부금 모금·활용 내역이 생기면 사업연도가 끝난 뒤 다음 해 3월 말까지 연도별 모금액과 활용실적, 명세서를 공개합니다.</p>
+  <div class="don-report reveal"><strong>공익위반 제보 안내</strong>넥스트플레이어스의 공익위반 사항은 아래 관리·감독 기관에 제보하실 수 있습니다.
+    <div class="don-links"><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 <span aria-hidden="true">↗</span></a><a href="https://www.acrc.go.kr" target="_blank" rel="noopener">국민권익위원회 <span aria-hidden="true">↗</span></a><a href="https://www.daejeon.go.kr" target="_blank" rel="noopener">대전광역시(주무관청) <span aria-hidden="true">↗</span></a></div></div>
 </div></section>
 
 <section id="faq"><div class="sec-inner">
@@ -448,12 +480,13 @@ footer{background:#0a1e30;color:rgba(255,255,255,.65);padding:56px 5% 30px}
 <footer><div class="footer-inner">
   <div class="footer-top">
     <div class="footer-brand"><h3>Next<span>Players</span></h3><p>넥스트플레이어스<br>선수의 도전은 은퇴 후에도 계속됩니다.<br>Athletes Beyond the Game</p><p style="margin-top:14px">📧 next0345@naver.com</p></div>
-    <div class="footer-col"><h4>바로가기</h4><ul><li><a href="#about">법인 소개</a></li><li><a href="#sports">대상 종목</a></li><li><a href="#journey">변화의 여정</a></li><li><a href="#video-section">소개 영상</a></li><li><a href="#program">교육 프로그램</a></li><li><a href="#join">참여 신청</a></li><li><a href="#notice">알림마당</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-    <div class="footer-col"><h4>제출처</h4><ul><li><a href="https://www.daejeon.go.kr" target="_blank" rel="noopener">대전광역시</a></li></ul><h4 style="margin-top:18px">제출일</h4><ul><li style="font-size:.86rem;color:rgba(255,255,255,.6)">2026년 11월</li></ul></div>
+    <div class="footer-col"><h4>바로가기</h4><ul><li><a href="#about">법인 소개</a></li><li><a href="#sports">대상 종목</a></li><li><a href="#journey">변화의 여정</a></li><li><a href="#video-section">소개 영상</a></li><li><a href="#program">교육 프로그램</a></li><li><a href="#join">참여 신청</a></li><li><a href="#notice">알림마당</a></li><li><a href="#donation">기부금 모금액 및 활용실적</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div class="footer-col"><h4>주무관청</h4><ul><li><a href="https://www.daejeon.go.kr" target="_blank" rel="noopener">대전광역시</a></li></ul><h4 style="margin-top:18px">설립허가</h4><ul><li style="font-size:.86rem;color:rgba(255,255,255,.6)">2026. 12. 24.</li></ul></div>
   </div>
   <div class="footer-orgs">
     <span class="footer-orgs-label">관련 기관</span>
     <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 <span aria-hidden="true">↗</span></a>
+    <a href="https://www.acrc.go.kr" target="_blank" rel="noopener">국민권익위원회 <span aria-hidden="true">↗</span></a>
     <a href="https://www.mcst.go.kr" target="_blank" rel="noopener">문화체육관광부 <span aria-hidden="true">↗</span></a>
     <a href="https://www.daejeon.go.kr" target="_blank" rel="noopener">대전광역시 <span aria-hidden="true">↗</span></a>
   </div>
