@@ -1,0 +1,5 @@
+# 운영 환경 — 검색엔진 수집 허용 (관리자 화면 제외)
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin/
