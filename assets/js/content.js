@@ -41,21 +41,32 @@
 
   /* 소식 목록 */
   var CAT = { notice: '공지사항', activity: '활동 소식', press: '언론보도' };
+  /* 날짜 내림차순. 날짜가 같으면 data/news.json 에 적힌 순서를 그대로 둡니다. */
+  function byDateDesc(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
+  /* 언론보도처럼 원문이 다른 사이트에 있는 항목: news.json 에 "url"(원문 주소)과 "source"(언론사)를 적으면
+     목록에서 원문으로 바로 연결합니다(새 창). 기사 본문은 옮겨 싣지 않습니다. */
+  function extUrl(it) { var u = String((it && it.url) || ''); return /^https?:\/\//i.test(u) ? u : ''; }
   function newsItem(it) {
+    var ext = extUrl(it);
+    var href = ext || url('news/view.html?id=' + encodeURIComponent(it.id));
+    var summary = ext ? (it.source ? it.source + ' · ' : '') + '원문 기사 보기' : it.summary;
     return '<li class="list__item"><span class="list__date">' + esc(fmtDate(it.date)) + '</span>' +
-      '<a href="' + url('news/view.html?id=' + encodeURIComponent(it.id)) + '"><p class="list__title">' + esc(it.title) + sampleBadge(it) + '</p>' +
-      (it.summary ? '<p class="list__summary">' + esc(it.summary) + '</p>' : '') + '</a>' +
+      '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><p class="list__title">' + esc(it.title) +
+      (ext ? ' <span aria-hidden="true">↗</span><span class="sr-only"> (새 창에서 열림)</span>' : '') + sampleBadge(it) + '</p>' +
+      (summary ? '<p class="list__summary">' + esc(summary) + '</p>' : '') + '</a>' +
       '<span class="tag">' + esc(CAT[it.category] || it.category) + '</span></li>';
   }
   R['news-preview'] = function (el) {
     return NP.loadJSON('data/news.json').then(function (d) {
-      var items = visible(d.items).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, +(el.getAttribute('data-limit') || 4));
+      /* 메인 미리보기는 공지사항·활동 소식만 보여 줍니다(언론보도는 소식 > 언론보도). data-cat 속성으로 바꿀 수 있습니다. */
+      var cats = (el.getAttribute('data-cat') || 'notice,activity').split(',');
+      var items = visible(d.items).filter(function (it) { return cats.indexOf(it.category) > -1; }).sort(byDateDesc).slice(0, +(el.getAttribute('data-limit') || 4));
       el.innerHTML = items.length ? items.map(newsItem).join('') : '<li class="empty">등록된 소식이 없습니다.</li>';
     });
   };
   R['news-list'] = function (el) {
     return NP.loadJSON('data/news.json').then(function (d) {
-      var all = visible(d.items).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      var all = visible(d.items).sort(byDateDesc);
       var cat = NP.qs('cat');
       var tabs = [['', '전체']].concat(Object.keys(CAT).map(function (k) { return [k, CAT[k]]; }));
       var q = '';
@@ -66,7 +77,7 @@
       var list = el.querySelector('#newsList');
       function draw() {
         var rows = all.filter(function (it) {
-          return (!cat || it.category === cat) && (!q || (it.title + ' ' + (it.summary || '') + ' ' + (it.body || '')).toLowerCase().indexOf(q) > -1);
+          return (!cat || it.category === cat) && (!q || (it.title + ' ' + (it.summary || '') + ' ' + (it.body || '') + ' ' + (it.source || '')).toLowerCase().indexOf(q) > -1);
         });
         list.innerHTML = rows.length ? rows.map(newsItem).join('') : '<li class="empty"><strong>등록된 게시물이 없습니다.</strong>새 소식이 등록되면 이곳에 표시됩니다.</li>';
         el.querySelector('#newsCount').textContent = '총 ' + rows.length + '건';
@@ -95,6 +106,7 @@
         '<h1 class="h2 mt-2">' + esc(it.title) + '</h1><div class="divider mt-3"></div>' +
         (it.image ? '<figure class="photo-frame mt-3"><img src="' + url(it.image) + '" alt="' + esc(it.title) + '" loading="lazy"></figure>' : '') +
         '<div class="prose mt-3"><p>' + esc(it.body || it.summary || '').replace(/\n/g, '<br>') + '</p></div>' +
+        (extUrl(it) ? '<p class="mt-3"><a class="btn btn-primary" href="' + esc(extUrl(it)) + '" target="_blank" rel="noopener noreferrer">' + esc((it.source ? it.source + ' ' : '') + '원문 기사 보기') + ' <span aria-hidden="true">↗</span><span class="sr-only"> (새 창에서 열림)</span></a></p>' : '') +
         '<div class="mt-4"><a class="btn btn-outline" href="' + url('news/?cat=' + it.category) + '">목록으로</a></div>';
     });
   };
