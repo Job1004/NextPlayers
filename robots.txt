@@ -5,3 +5,5 @@ Disallow: /admin.html
 Disallow: /admin/
 
 Sitemap: https://www.xn--b60bq4k1zjba330b16c0z3aiie.com/sitemap.xml
+
+#DaumWebMasterTool:8890e511e57fa0c3d4984978ae2326be6825f7bbb9bdbf30ec292a18703bc5ed:rLrYyw4MxGhimmzPahYVGQ==
